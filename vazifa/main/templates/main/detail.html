@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Batafsil</title>
+</head>
+<body>
+
+<h1>Batafsil malumot:</h1>
+
+<p><b>Brand: </b>{{ car.brand.name }}</p>
+<p><b>Brand davlati: </b>{{ car.brand.country }}</p>
+<p><b>Nomi: </b>{{ car.name }}</p>
+<p><b>Yili: </b>{{ car.year }}</p>
+<p><b>Rangi: </b>{{ car.color }}</p>
+<p><b>Dvigateli: </b>{{ car.engine }}</p>
+<p><b>Narxi: </b>{{ car.price }}$
+    {% if car.price >= 30000 %}
+        <span style="color: red">qimmat</span>
+    {% else %}
+        <span style="color: green">arzon</span>
+    {% endif %}
+</p>
+<p><b>Tavsifi: </b>{{ car.description }}</p>
+
+<a href="{% url 'home' %}">Ortga</a>
+
+</body>
+</html>

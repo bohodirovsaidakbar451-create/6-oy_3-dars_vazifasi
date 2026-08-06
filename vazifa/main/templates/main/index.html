@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Avtomobillar</title>
+</head>
+<body>
+
+<h1>Brandlar</h1>
+{% for brand in brands %}
+    <p>{{ brand.name }} ({{ brand.country }})</p>
+{% endfor %}
+
+<hr>
+
+<h1>Avtomobillar</h1>
+<a href="{% url 'about' %}">Biz haqimizda</a>
+<hr>
+
+{% for car in cars %}
+    <ul>
+        <li><b>Nomi: </b>{{ car.brand.name }} {{ car.name }}</li>
+        <li><b>Yili: </b>{{ car.year }}</li>
+        <li><b>Narxi: </b>{{ car.price }}$
+            {% if car.price >= 30000 %}
+                <span style="color: red">qimmat</span>
+            {% else %}
+                <span style="color: green">arzon</span>
+            {% endif %}
+        </li>
+        <li><a href="{% url 'detail' car.id %}">Batafsil</a></li>
+    </ul>
+    <hr>
+{% endfor %}
+
+</body>
+</html>
